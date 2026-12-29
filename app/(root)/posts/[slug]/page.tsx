@@ -14,7 +14,7 @@ import { remarkMeta } from "@/lib/remark-meta";
 import { formatDate } from "@/lib/utils";
 
 interface Props {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 const getCollection = (slug: string) => siteConfig.collections.find((item) => item.slug === slug);
@@ -22,11 +22,12 @@ const getCollection = (slug: string) => siteConfig.collections.find((item) => it
 export const generateStaticParams = () =>
   [...getAllPosts(), ...siteConfig.collections].map(({ slug }) => ({ slug }));
 
-export function generateMetadata({ params }: Props) {
-  const collection = getCollection(params.slug);
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const collection = getCollection(slug);
   if (collection) return { title: collection.title };
 
-  const post = getPost(params.slug);
+  const post = getPost(slug);
   if (!post) return { title: "No post found" };
 
   const { title, description, createdAt } = post.metadata;
@@ -39,19 +40,24 @@ export function generateMetadata({ params }: Props) {
 }
 
 export default async function PostPage({ params }: Props) {
-  const collection = getCollection(params.slug);
+  const { slug } = await params;
+  const collection = getCollection(slug);
   if (collection) {
     return <PostListPage title={collection.title} posts={getPostsByTag(collection.tag)} />;
   }
 
-  const post = getPost(params.slug);
+  const post = getPost(slug);
   if (!post) notFound();
 
   const { title, createdAt, updatedAt } = post.metadata;
   const { content } = await compileMDX({
     source: post.content,
     components: mdxComponents,
-    options: { mdxOptions: { remarkPlugins: [remarkMath], rehypePlugins: [remarkMeta, rehypeKatex] } },
+    options: {
+      // Local MDX authors use JSX expressions; dangerous-expression filtering remains enabled by default.
+      blockJS: false,
+      mdxOptions: { remarkPlugins: [remarkMath], rehypePlugins: [remarkMeta, rehypeKatex] },
+    },
   });
 
   return (
