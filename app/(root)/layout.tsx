@@ -1,20 +1,14 @@
-import Footer from "@/custom_components/footer";
-import Navbar from "./_components/nav";
+import Banner from "@/components/banner/banner";
+import Footer from "@/components/layout/footer";
+import Navbar from "@/components/layout/navbar";
 
-export default function PagesLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Navbar />
-
-      <div className="max-w-3xl mx-auto mt-24 px-4 min-h-[60vh]">
-        {children}
-      </div>
-
-       <Footer />
+      <Banner />
+      <main className="mx-auto min-h-[60vh] max-w-3xl px-4 pt-8">{children}</main>
+      <Footer />
     </>
   );
 }

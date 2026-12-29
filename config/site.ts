@@ -1,71 +1,53 @@
-type SiteConfig = {
-  name: string;
-  description: string;
-  url: string;
-  siteUrl: string;
-  siteLanguage: string;
-  logo: string;
-  ogImage: string;
-  favicon: string;
-  shortName: string;
-  authors: { name: string; url: string }[];
-  links: {
-    github: string;
-    X: string;
-    portfolio: string;
-  };
-  keywords: string[];
-};
-
-export const siteConfig: SiteConfig = {
+/**
+ * Make this blog yours: edit this file.
+ * About page text: content/pages/about.mdx. Posts: content/*.mdx. Colours: styles/tokens.css.
+ */
+export const siteConfig = {
   name: "Arun Kumar's Journal",
+  url: "https://arunspace.xyz", // no trailing slash
+  author: { name: "Arun Kumar", url: "https://x.com/arundotspace" },
   description:
     "Hi I'm Arun Kumar, and this is my blog. I'm passionate about sharing my knowledge and learning in Mathematics, Machine Learning, React, and sometimes other topics that inspire me",
-  url: "https://blog.arun.space",
-  siteUrl: "https://blog.arun.space/",
-  siteLanguage: "en",
-  logo: "assets/logo.png",
-  ogImage: "",
-  favicon: "app/favicon.ico",
-  shortName: "Arun's Blog",
-  authors: [
-    {
-      name: "Arun Kumar",
-      url: "https://x.com/meArun_Kumar_",
-    },
-  ],
-  links: {
-    github: "https://github.com/Arun-Kumar21",
-    X: "https://x.com/meArun_Kumar_",
-    portfolio: "https://www.arun.space/",
+  keywords: ["Arun Kumar", "Blog", "Machine Learning", "Mathematics", "React", "AI", "Python"],
+
+  logo: "", // e.g. "/logo.png" (file in public/). Empty = built-in logo
+
+  banner: {
+    enabled: true,
+    height: 320, // pixels, up to 360
+    speed: 1,
+    image: "", // e.g. "/cover.jpg" replaces the sakura animation
   },
-  keywords: [
-    "Arun Kumar",
-    "Arun's Blog",
-    "Arun Kumar's Blog",
-    "Blog",
-    "Machine Learning",
-    "React",
-    "Mathematics",
-    "Math",
-    "ML",
-    "AI",
-    "Data Science",
-    "Web Development",
-    "Deep Learning",
-    "Neural Networks",
-    "Transformers",
-    "NLP",
-    "Natural Language Processing",
-    "Computer Vision",
-    "Programming",
-    "JavaScript",
-    "Python",
-    "TypeScript",
-    "Attention is All You Need",
-    "Attention Mechanism",
-    "Transformer Architecture",
-    "Neural Networks",
-    "Linear Algebra",
+
+  home: {
+    intro: [
+      "A journal of things I learn and build.",
+      "It covers topics like math, computer science, and machine learning.",
+    ],
+    recentCount: 3,
+  },
+
+  /** A collection groups posts by their `tag` and gets its own page at /posts/<slug>. */
+  collections: [{ slug: "euler-problems", title: "Euler Problems", tag: "Euler" }],
+
+  about: { showSketch: true },
+
+  footer: {
+    tagline: "Thoughts, stories, and reflections from a wandering mind",
+    note: "All rights reserved. Made with care and curiosity.",
+  },
+
+  social: [
+    { label: "Twitter", href: "https://x.com/arundotspace" },
+    { label: "GitHub", href: "https://github.com/akiira21" },
+    { label: "Instagram", href: "https://instagram.com/arundotspace" },
   ],
 };
+
+export const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "Posts", href: "/posts" },
+  { label: "Categories", href: "/categories" },
+  ...siteConfig.collections.map(({ slug, title }) => ({ label: title, href: `/posts/${slug}` })),
+  { label: "About", href: "/about" },
+];

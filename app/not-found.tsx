@@ -1,23 +1,16 @@
-import { PageAnchor } from "@/custom_components/anchor";
-import { TypographyH3, TypographyP } from "@/custom_components/typography";
+import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center h-screen">
-      <div>
-        <TypographyH3 className="font-medium">404 Not Found</TypographyH3>
-        <TypographyP className="mt-2 items-center">
-          Oh no! You just got lost 😱!
-        </TypographyP>
-        <TypographyP className="flex items-center">
-          Don&apos;t worry I got you!
-          <PageAnchor
-            href="/"
-            text="Click here"
-            className="text-[#3E69F4] inline mx-1 text-md"
-          />
+    <div className="flex h-screen flex-col items-center justify-center">
+      <div className="leading-7">
+        <h1 className="title-md font-medium">404 Not Found</h1>
+        <p className="mt-2">Oh no! You just got lost 😱!</p>
+        <p>
+          Don&apos;t worry I got you!{" "}
+          <Link href="/" className="font-medium text-brand hover:underline">Click here</Link>{" "}
           to go back home.
-        </TypographyP>
+        </p>
       </div>
     </div>
   );

@@ -1,39 +1,34 @@
-import { getBlogPosts } from "@/lib/mdx";
-import { baseUrl } from "../sitemap";
+import { siteConfig } from "@/config/site";
+import { getAllPosts } from "@/lib/posts";
 
-export async function GET() {
-  const allBlogs = getBlogPosts();
+export const dynamic = "force-static";
 
-  const itemsXml = allBlogs
-    .sort((a, b) => {
-      if (new Date(a.metadata.createdAt) > new Date(b.metadata.createdAt))
-        return -1;
+const escapeXml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-      return 1;
+export function GET() {
+  const items = getAllPosts()
+    .map(({ slug, metadata }) => {
+      const link = `${siteConfig.url}/posts/${slug}`;
+      return `<item>
+  <title>${escapeXml(metadata.title)}</title>
+  <link>${link}</link>
+  <guid>${link}</guid>
+  <description>${escapeXml(metadata.description ?? "")}</description>
+  <pubDate>${new Date(metadata.createdAt).toUTCString()}</pubDate>
+</item>`;
     })
-    .map(
-      (post) => `<item>
-  <title>${post.metadata.title}</title>
-  <link>${post.metadata.slug}</link>
-  <description>${post.metadata.description || ""}</description>
-  <pubDate>${new Date(post.metadata.createdAt).toUTCString()}</pubDate>
-</item>`
-    )
-    .join("");
+    .join("\n");
 
-  const rssFeed = `<?xml version="1.0" encoding="UTF-8" ?>
+  const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
-  <title>Arun Kumar's Blog</title>
-  <link>${baseUrl}</link>
-  <description>This is my blog's RSS feed</description>
-  ${itemsXml}
+  <title>${escapeXml(siteConfig.name)}</title>
+  <link>${siteConfig.url}</link>
+  <description>${escapeXml(siteConfig.description)}</description>
+${items}
 </channel>
 </rss>`;
 
-  return new Response(rssFeed, {
-    headers: {
-      "Content-Type": "application/xml",
-    },
-  });
+  return new Response(feed, { headers: { "Content-Type": "application/xml" } });
 }

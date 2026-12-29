@@ -1,103 +1,78 @@
-import TableOfContent from "@/app/navigation/table-of-content";
-import { BackwardAnchor } from "@/custom_components/anchor";
-import {
-  TypographyBlockquote,
-  TypographyH2,
-  TypographyH3,
-  TypographyP,
-} from "@/custom_components/typography";
-import { getBlogPosts, getPostBySlug } from "@/lib/mdx";
+import { notFound } from "next/navigation";
+import { compileMDX } from "next-mdx-remote/rsc";
+import rehypeKatex from "rehype-katex";
+import remarkMath from "remark-math";
+import { mdxComponents } from "@/components/mdx";
+import PostListPage from "@/components/posts/post-list-page";
+import PostNav from "@/components/posts/post-nav";
+import TableOfContents from "@/components/posts/table-of-contents";
+import BackLink from "@/components/ui/back-link";
+import { siteConfig } from "@/config/site";
+import { getAllPosts, getPost, getPostsByTag, getReadingTime, getSections } from "@/lib/posts";
+import { remarkMeta } from "@/lib/remark-meta";
 import { formatDate } from "@/lib/utils";
 
-export async function generateStaticParams() {
-  const posts = getBlogPosts();
-
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+interface Props {
+  params: { slug: string };
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const post = await getPostBySlug(params.slug);
+const getCollection = (slug: string) => siteConfig.collections.find((item) => item.slug === slug);
 
+export const generateStaticParams = () =>
+  [...getAllPosts(), ...siteConfig.collections].map(({ slug }) => ({ slug }));
+
+export function generateMetadata({ params }: Props) {
+  const collection = getCollection(params.slug);
+  if (collection) return { title: collection.title };
+
+  const post = getPost(params.slug);
   if (!post) return { title: "No post found" };
 
   const { title, description, createdAt } = post.metadata;
-
   return {
     title,
     description,
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      createdAt,
-      url: `https://blog.arun.space/posts/${params.slug}`,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
+    openGraph: { title, description, type: "article", publishedTime: createdAt, url: `/posts/${post.slug}` },
+    twitter: { card: "summary", title, description },
   };
 }
 
-export default async function PostPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const post = await getPostBySlug(params.slug);
-  if (!post)
-    return (
-      <div className="mt-[25vh] max-w-2xl mx-auto">
-        <BackwardAnchor
-          text="Home"
-          href="/"
-          className="text-xs text-neutral-600 dark:text-zinc-400"
-        />
-        <TypographyH3 className="my-4">No post found</TypographyH3>
-      </div>
-    );
-  const readTime = post.readTime;
+export default async function PostPage({ params }: Props) {
+  const collection = getCollection(params.slug);
+  if (collection) {
+    return <PostListPage title={collection.title} posts={getPostsByTag(collection.tag)} />;
+  }
+
+  const post = getPost(params.slug);
+  if (!post) notFound();
+
+  const { title, createdAt, updatedAt } = post.metadata;
+  const { content } = await compileMDX({
+    source: post.content,
+    components: mdxComponents,
+    options: { mdxOptions: { remarkPlugins: [remarkMath], rehypePlugins: [remarkMeta, rehypeKatex] } },
+  });
 
   return (
     <>
-      <TableOfContent sections={post.sections} />
-      <div className="mt-[25vh] max-w-2xl mx-auto">
-        <BackwardAnchor
-          text="Home"
-          href="/"
-          className="text-xs text-neutral-600 dark:text-zinc-400"
-        />
-
+      <TableOfContents sections={getSections(post.content)} />
+      <div className="page-article">
+        <BackLink />
         <header className="my-4">
-          <div id="post-header">
-            <TypographyH2 className="italic">
-              {post.metadata.title}
-            </TypographyH2>
-          </div>
-          <div className="flex items-center gap-x-2">
-            <TypographyP className="text-xs my-2 font-medium text-neutral-500 dark:text-zinc-400">
-              {formatDate(post.metadata.createdAt, false, true)}
-            </TypographyP>
-            /
-            <TypographyP className="text-xs my-2 font-medium text-neutral-500 dark:text-zinc-400">
-              {readTime} min read
-            </TypographyP>
-            {post.metadata.updatedAt && (
-              <TypographyBlockquote className="text-xs my-2 px-2 text-[#3E69F4]">
-                Last Updated: {formatDate(post.metadata.updatedAt, false, true)}
-              </TypographyBlockquote>
+          <h1 className="title-lg italic">{title}</h1>
+          <div className="meta-text my-2 flex items-center gap-x-2">
+            <time>{formatDate(createdAt, true)}</time>
+            <span>/</span>
+            <span>{getReadingTime(post.content)} min read</span>
+            {updatedAt && (
+              <span className="border-l-2 pl-2 italic text-brand">
+                Last Updated: {formatDate(updatedAt, true)}
+              </span>
             )}
           </div>
         </header>
-
-        <article className="w-full h-full">{post.content}</article>
+        <article>{content}</article>
+        <PostNav slug={post.slug} />
       </div>
     </>
   );

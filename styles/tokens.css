@@ -1,0 +1,48 @@
+/*
+ * Every colour on the site is defined here (HSL channels: hue saturation lightness).
+ * Change a value once and it updates everywhere, in both themes.
+ * The sketches and the table of contents keep their own fixed artwork colours.
+ */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 4%;
+    --card: 0 0% 100%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+    --prose: 240 5% 26%;          /* body text inside posts */
+    --subtle: 222 14% 65%;        /* back links */
+    --border: 240 6% 90%;
+
+    --brand: 225 89% 60%;         /* links and highlights */
+    --brand-soft: 219 88% 97%;    /* hover and selection background */
+
+    --danger: 0 72% 51%;
+    --danger-soft: 0 86% 97%;
+
+    --code-string: #16a34a;
+    --code-number: #2563eb;
+    --code-keyword: #1d4ed8;
+    --code-function: #9333ea;
+    --code-tag: #0d9488;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 4%;
+    --muted: 230 25% 8%;
+    --muted-foreground: 240 5% 65%;
+    --prose: 240 5% 65%;
+    --border: 240 4% 26%;
+
+    --brand-soft: 224 38% 9%;
+    --danger-soft: 341 36% 10%;
+
+    --code-string: #22c55e;
+    --code-number: #3b82f6;
+    --code-keyword: #60a5fa;
+    --code-function: #a855f7;
+    --code-tag: #14b8a6;
+  }
+}

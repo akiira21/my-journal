@@ -1,0 +1,14 @@
+/* Element defaults. */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply overflow-x-hidden bg-background text-foreground;
+  }
+
+  ::selection {
+    @apply bg-brand-soft text-brand;
+  }
+}

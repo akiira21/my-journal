@@ -1,13 +1,17 @@
 import { visit } from "unist-util-visit";
 
-const transform = (tree: any) => {
+interface ElementNode {
+  tagName: string;
+  data?: { meta?: string };
+  properties: Record<string, unknown>;
+}
+
+/** Passes the text after a ``` fence (title, highlighted lines) on to the code block. */
+export const remarkMeta = () => (tree: Parameters<typeof visit>[0]) => {
   visit(tree, "element", (node) => {
-    if (node.tagName === "code" && node.data && node.data.meta) {
-      node.properties.metastring = node.data.meta;
+    const element = node as unknown as ElementNode;
+    if (element.tagName === "code" && element.data?.meta) {
+      element.properties.metastring = element.data.meta;
     }
   });
-};
-
-export const remarkMeta = () => {
-  return transform;
 };

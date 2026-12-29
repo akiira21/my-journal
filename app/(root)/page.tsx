@@ -1,44 +1,33 @@
-import { TypographyH2, TypographyP } from "@/custom_components/typography";
-import FeaturedPosts from "./_components/featured-posts";
-import { getBlogPosts } from "@/lib/mdx";
-import LatestPosts from "./_components/latest-posts";
-import EulerPosts from "./_components/euler-posts";
-import AsymmetricGaussianPlot from "./_components/gaussian-sketch";
+import Logo from "@/components/layout/logo";
+import PostSection from "@/components/posts/post-section";
+import { siteConfig } from "@/config/site";
+import { getAllPosts, getFeaturedPosts, getPostsByTag } from "@/lib/posts";
 
-export default function HomePage () {
-	const posts = getBlogPosts();
+export default function HomePage() {
+  const { name, banner, home, collections } = siteConfig;
 
-	const featuredPosts = posts.filter(post => post.metadata.featured);
-	const eulerPosts = posts.filter(post => post.metadata.tag === "Euler")
+  return (
+    <div className="page-article">
+      <header>
+        {/* Page icon overlapping the banner */}
+        <div
+          className={`relative mb-4 flex h-20 w-20 items-center justify-center rounded-2xl border bg-background shadow-sm ${banner.enabled ? "-mt-[4.5rem]" : ""}`}
+        >
+          <Logo width={44} height={44} />
+        </div>
+        <h1 className="title-lg italic">{name}</h1>
+        {home.intro.map((line) => (
+          <p key={line} className="mt-1 italic text-muted-foreground">
+            {line}
+          </p>
+        ))}
+      </header>
 
-	return (
-		<>
-			<AsymmetricGaussianPlot />
-
-			<div>
-				<TypographyH2 className="italic">Arun Kumar&apos;s Journal</TypographyH2>
-				<p className="italic mt-2">
-					A journal of things I learn and build.
-				</p>
-				<p>
-					It covers topics like math, computer science, and machine learning.
-				</p>
-			</div>
-
-
-			<div className="max-w-xl mb-32">
-				<div className="my-12">
-					{featuredPosts.length > 0 && <FeaturedPosts featuredPosts={featuredPosts}/>}
-				</div>
-
-				<div className="my-12">
-					<LatestPosts latestPosts={posts.splice(0, 3)}/>
-				</div>
-
-				<div className="my-12">
-					<EulerPosts eulerPosts={eulerPosts}/>
-				</div>
-			</div>	
-		</>
-	)
+      <PostSection title="Featured Posts" href="/posts/featured" posts={getFeaturedPosts()} />
+      <PostSection title="Recent" href="/posts" posts={getAllPosts().slice(0, home.recentCount)} />
+      {collections.map(({ slug, title, tag }) => (
+        <PostSection key={slug} title={title} href={`/posts/${slug}`} posts={getPostsByTag(tag).slice(0, home.recentCount)} />
+      ))}
+    </div>
+  );
 }

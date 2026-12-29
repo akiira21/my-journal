@@ -1,0 +1,24 @@
+/* Reusable classes. If the same utilities appear twice, give them a name here. */
+@layer components {
+  /* Page wrappers */
+  .page-article { @apply mx-auto max-w-2xl; }
+  .page-list    { @apply mx-auto max-w-2xl; }
+
+  /* Headings */
+  .title-lg { @apply scroll-m-20 pb-2 text-3xl tracking-tight; }
+  .title-md { @apply scroll-m-20 text-2xl tracking-tight; }
+  .title-sm { @apply scroll-m-20 text-xl tracking-tight; }
+
+  /* Text */
+  .prose-text { @apply text-sm leading-relaxed tracking-wide text-prose; }
+  .meta-text  { @apply text-xs font-medium text-muted-foreground; }
+  .date-text  { @apply text-sm font-medium text-muted-foreground; }
+
+  .chip { @apply rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground hover:bg-brand-soft hover:text-brand; }
+
+  /* Links */
+  .link-brand  { @apply font-semibold italic text-brand; }
+  .link-muted  { @apply text-sm text-muted-foreground transition-colors hover:text-foreground; }
+  .link-back   { @apply inline-flex items-center gap-x-1 text-xs font-medium text-subtle hover:text-brand; }
+  .link-row    { @apply flex items-center gap-x-8 rounded-xl py-4 ps-4 transition-colors duration-300 hover:bg-brand-soft hover:text-brand; }
+}

@@ -1,18 +1,14 @@
-import { POSTS } from "@/lib/constants";
-import { getBlogPosts } from "@/lib/mdx";
+import { siteConfig } from "@/config/site";
+import { getAllPosts } from "@/lib/posts";
 
-export const baseUrl = "https://blog.arun.space";
+const pages = ["", "/about", "/posts", "/posts/featured", "/categories"];
 
-export default async function sitemap() {
-  const blogs = getBlogPosts().map((post) => ({
-    url: `${baseUrl}/posts/${post.slug}`,
-    lastModified: post.metadata.createdAt,
-  }));
-
-  const routes = POSTS.map((post) => ({
-    url: `${baseUrl}/${post.href}`,
-    lastModified: new Date().toISOString().split("T")[0],
-  }));
-
-  return [...blogs, ...routes];
+export default function sitemap() {
+  return [
+    ...[...pages, ...siteConfig.collections.map((c) => `/posts/${c.slug}`)].map((page) => ({ url: `${siteConfig.url}${page}` })),
+    ...getAllPosts().map(({ slug, metadata }) => ({
+      url: `${siteConfig.url}/posts/${slug}`,
+      lastModified: metadata.updatedAt ?? metadata.createdAt,
+    })),
+  ];
 }
