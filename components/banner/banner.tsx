@@ -1,5 +1,5 @@
 import { siteConfig } from "@/config/site";
-import SakuraBanner from "./sakura-banner";
+import SakuraBanner from "./lazy-sakura";
 
 export default function Banner() {
   const { enabled, height, image, speed } = siteConfig.banner;

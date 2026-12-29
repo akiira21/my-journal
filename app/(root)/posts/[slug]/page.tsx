@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import "katex/dist/katex.min.css";
 import { compileMDX } from "next-mdx-remote/rsc";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";

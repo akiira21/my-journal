@@ -5,11 +5,9 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { siteConfig } from "@/config/site";
-import "katex/dist/katex.min.css";
 import "@/styles/index.css";
 
 const font = STIX_Two_Text({
-  weight: ["400", "500", "600", "700"],
   subsets: ["latin", "latin-ext", "greek"],
 });
 

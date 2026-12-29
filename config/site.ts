@@ -32,6 +32,13 @@ export const siteConfig = {
 
   about: { showSketch: true },
 
+  /** Anime and games come from MongoDB (DATABASE_URL). Set enabled: false to remove the section. */
+  interests: {
+    enabled: true,
+    title: "Interests",
+    intro: "What I watch and play when I'm not writing or building.",
+  },
+
   footer: {
     tagline: "Thoughts, stories, and reflections from a wandering mind",
     note: "All rights reserved. Made with care and curiosity.",
@@ -49,5 +56,6 @@ export const navLinks = [
   { label: "Posts", href: "/posts" },
   { label: "Categories", href: "/categories" },
   ...siteConfig.collections.map(({ slug, title }) => ({ label: title, href: `/posts/${slug}` })),
+  ...(siteConfig.interests.enabled ? [{ label: siteConfig.interests.title, href: "/interests" }] : []),
   { label: "About", href: "/about" },
 ];

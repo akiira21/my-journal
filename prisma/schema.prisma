@@ -1,0 +1,22 @@
+// The journal only READS these. They match the schema of the diary app that writes them.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Item {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  kind      String // anime | game
+  title     String
+  status    String
+  cover     String?
+  info      String?
+  meta      String?
+  hours     Float?
+  score     Float?
+  createdAt DateTime @default(now())
+}

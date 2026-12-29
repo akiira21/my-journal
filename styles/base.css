@@ -12,3 +12,8 @@
     @apply bg-brand-soft text-brand;
   }
 }
+
+/* Long equations scroll on their own line instead of widening the page on phones.
+   Outside @layer, so Tailwind keeps these classes (KaTeX adds them, not our code). */
+.katex { position: relative; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
