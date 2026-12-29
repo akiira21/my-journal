@@ -22,7 +22,9 @@ function parseMeta(meta = "") {
 }
 
 function Pre({ children }: { children?: ReactNode }) {
-  const { className, metastring, children: code } = (children as ReactElement).props;
+  const { className, metastring, children: code } = (
+    children as ReactElement<{ className?: string; metastring?: string; children?: ReactNode }>
+  ).props;
   return (
     <CodeBlock
       code={String(code ?? "").trim()}

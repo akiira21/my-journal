@@ -23,9 +23,9 @@ export default function HomePage() {
             <Logo width={44} height={44} />
           </div>
           <h1 className="title-lg italic">{name}</h1>
-          <p className="mt-1 italic text-muted-foreground">{home.tagline}</p>
+          <p className="mt-1 italic text-muted-foreground mb-4 text-sm">- {home.tagline}</p>
           {home.intro.map((line) => (
-            <p key={line} className="mt-1 italic text-muted-foreground">
+            <p key={line} className="mt-1 text-muted-foreground">
               {line}
             </p>
           ))}

@@ -6,13 +6,17 @@ export const dynamicParams = false;
 export const generateStaticParams = () => Object.keys(KINDS).map((kind) => ({ kind }));
 
 interface Props {
-  params: { kind: KindSlug };
+  params: Promise<{ kind: KindSlug }>;
 }
 
-export const generateMetadata = ({ params }: Props) => ({ title: KINDS[params.kind]?.title });
+export const generateMetadata = async ({ params }: Props) => {
+  const { kind } = await params;
+  return { title: KINDS[kind]?.title };
+};
 
 export default async function CollectionPage({ params }: Props) {
-  const { kind, title, statuses } = KINDS[params.kind];
+  const { kind: kindSlug } = await params;
+  const { kind, title, statuses } = KINDS[kindSlug];
   const all = await getItems();
   const items = all?.filter((item) => item.kind === kind) ?? [];
 
