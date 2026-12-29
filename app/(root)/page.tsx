@@ -24,11 +24,6 @@ export default function HomePage() {
           </div>
           <h1 className="title-lg italic">{name}</h1>
           <p className="mt-1 italic text-muted-foreground mb-4 text-sm">- {home.tagline}</p>
-          {home.intro.map((line) => (
-            <p key={line} className="mt-1 text-muted-foreground">
-              {line}
-            </p>
-          ))}
         </header>
 
         <PostSection title="Featured Posts" href="/posts/featured" posts={getFeaturedPosts()} />
