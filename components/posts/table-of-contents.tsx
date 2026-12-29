@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, X } from "lucide-react";
+import { ArrowRight, ArrowUp, ChevronDown, X } from "lucide-react";
 import type { Section } from "@/lib/posts";
 import { cn } from "@/lib/utils";
 import { useActiveSection } from "./use-active-section";
@@ -43,6 +43,11 @@ export default function TableOfContents({ sections }: { sections: Section[] }) {
     },
     [playSound]
   );
+
+  const goToTop = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setIsOpen(false);
+  }, []);
 
   // Keyboard: T toggles; arrows, Enter, Space and Escape work while open.
   useEffect(() => {
@@ -86,7 +91,7 @@ export default function TableOfContents({ sections }: { sections: Section[] }) {
     return () => document.removeEventListener("mousedown", onMouseDown);
   }, [isOpen, toggle]);
 
-  const collapsedWidth = current ? Math.min(320, Math.max(200, current.title.length * 7 + 152)) : 200;
+  const collapsedWidth = current ? Math.min(320, Math.max(240, current.title.length * 7 + 192)) : 240;
   const openHeight = Math.max(320, 200 + Math.min(sections.length, 6) * 48);
 
   return (
@@ -117,13 +122,23 @@ export default function TableOfContents({ sections }: { sections: Section[] }) {
                 >
                   <div className="mb-4 flex items-center justify-between">
                     <h3 className="text-sm font-semibold text-white">Table of Contents</h3>
-                    <button
-                      onClick={() => toggle(false)}
-                      className="rounded-full p-1 text-white/60 hover:bg-white/10"
-                      aria-label="Close table of contents"
-                    >
-                      <X size={16} />
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={goToTop}
+                        className="flex items-center gap-1 rounded-full px-2 py-1 text-xs text-white/60 hover:bg-white/10 hover:text-white"
+                        aria-label="Scroll to top"
+                      >
+                        <ArrowUp size={14} />
+                        Top
+                      </button>
+                      <button
+                        onClick={() => toggle(false)}
+                        className="rounded-full p-1 text-white/60 hover:bg-white/10"
+                        aria-label="Close table of contents"
+                      >
+                        <X size={16} />
+                      </button>
+                    </div>
                   </div>
 
                   <p className="mb-3 text-xs leading-relaxed text-white/40">
@@ -155,15 +170,25 @@ export default function TableOfContents({ sections }: { sections: Section[] }) {
                   </p>
                 </motion.div>
               ) : (
-                <button onClick={() => toggle(true)} className="flex h-full w-full items-center gap-3 px-6">
-                  <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-blue-500" />
-                  <span className="min-w-0 flex-1 truncate text-left text-sm font-medium text-white">
-                    {current.title}
-                  </span>
-                  <span className="text-xs text-white/40">Press</span>
-                  <kbd className={KEY_STYLE}>T</kbd>
-                  <ChevronDown size={16} className="shrink-0 text-white/60" />
-                </button>
+                <div className="flex h-full w-full items-center gap-2 px-2">
+                  <button onClick={() => toggle(true)} className="flex min-w-0 flex-1 items-center gap-3">
+                    <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-blue-500" />
+                    <span className="min-w-0 flex-1 truncate text-left text-sm font-medium text-white">
+                      {current.title}
+                    </span>
+                    <span className="shrink-0 text-xs text-white/40">Press</span>
+                    <kbd className={KEY_STYLE}>T</kbd>
+                    <ChevronDown size={16} className="shrink-0 text-white/60" />
+                  </button>
+                  <button
+                    onClick={goToTop}
+                    className="shrink-0 rounded-full p-2 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+                    aria-label="Scroll to top"
+                    title="Scroll to top"
+                  >
+                    <ArrowUp size={16} />
+                  </button>
+                </div>
               )}
             </motion.div>
           </motion.div>

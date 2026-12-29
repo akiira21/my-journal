@@ -1,19 +1,25 @@
-import CategorySection from "@/components/posts/category-section";
+import CategoriesBrowser from "@/components/posts/categories-browser";
 import BackLink from "@/components/ui/back-link";
-import { getCategories } from "@/lib/posts";
+import { getCategories, getPostsByCategory } from "@/lib/posts";
 
 export const metadata = { title: "Categories" };
 
 export default function CategoriesPage() {
+  const categories = getCategories().map((name) => ({
+    name,
+    posts: getPostsByCategory(name).map(({ slug, metadata: post }) => ({
+      slug,
+      title: post.title,
+      description: post.description,
+      createdAt: post.createdAt,
+    })),
+  }));
+
   return (
     <div className="page-article">
       <BackLink />
       <h1 className="title-md my-4">Categories</h1>
-      {getCategories().map((category) => (
-        <div key={category} className="my-6 max-w-xl">
-          <CategorySection category={category} />
-        </div>
-      ))}
+      <CategoriesBrowser categories={categories} />
     </div>
   );
 }

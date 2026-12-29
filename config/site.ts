@@ -7,7 +7,7 @@ export const siteConfig = {
   url: "https://arunspace.xyz", // no trailing slash
   author: { name: "Arun Kumar", url: "https://x.com/arundotspace" },
   description:
-    "Hi I'm Arun Kumar, and this is my blog. I'm passionate about sharing my knowledge and learning in Mathematics, Machine Learning, React, and sometimes other topics that inspire me",
+    "I'm Arun. I enjoy coding, solving problems, exploring mathematics, watching anime, and playing PC games.",
   keywords: ["Arun Kumar", "Blog", "Machine Learning", "Mathematics", "React", "AI", "Python"],
 
   logo: "", // e.g. "/logo.png" (file in public/). Empty = built-in logo
@@ -20,9 +20,10 @@ export const siteConfig = {
   },
 
   home: {
+    tagline: "A journal of things I learn and build.",
     intro: [
-      "A journal of things I learn and build.",
-      "It covers topics like math, computer science, and machine learning.",
+      "I enjoy coding, solving problems, and exploring mathematics.",
+      "Outside of coding, I like watching anime and playing PC games.",
     ],
     recentCount: 3,
   },

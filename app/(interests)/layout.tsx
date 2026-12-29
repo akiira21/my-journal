@@ -15,11 +15,11 @@ export default function InterestsLayout({ children }: { children: React.ReactNod
       <Navbar />
       <main className="mx-auto min-h-[60vh] max-w-2xl px-4 pt-8">
         <nav aria-label={title} className="mb-8 flex flex-wrap gap-x-5 gap-y-2 border-b pb-3">
-          <Link href="/interests" className="link-muted">
+          <Link href="/interests" className="text-sm italic transition-colors hover:text-muted-foreground">
             Overview
           </Link>
           {Object.entries(KINDS).map(([slug, { title: label }]) => (
-            <Link key={slug} href={`/interests/${slug}`} className="link-muted">
+            <Link key={slug} href={`/interests/${slug}`} className="text-sm italic transition-colors hover:text-muted-foreground">
               {label}
             </Link>
           ))}

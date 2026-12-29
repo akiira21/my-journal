@@ -20,11 +20,7 @@ export default function Navbar() {
     <nav className="flex w-full flex-col items-end gap-2 px-4 py-4 md:px-8">
       <div className="flex flex-wrap justify-end gap-x-4 text-sm italic">
         {navLinks.map(({ label, href }) => (
-          <Link
-            key={href}
-            href={href}
-            className={cn("hover:text-muted-foreground", pathname === href && "underline")}
-          >
+          <Link key={href} href={href} className={cn("hover:text-muted-foreground", isActiveLink(pathname, href) && "underline")}>
             {label}
           </Link>
         ))}
@@ -34,4 +30,8 @@ export default function Navbar() {
       </button>
     </nav>
   );
+}
+
+function isActiveLink(pathname: string, href: string) {
+  return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 }
