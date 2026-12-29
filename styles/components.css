@@ -16,9 +16,19 @@
 
   .chip { @apply rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground hover:bg-brand-soft hover:text-brand; }
 
+  /* Loading */
+  .skeleton     { @apply rounded bg-border/60 motion-safe:animate-pulse; }
+  .progress-bar { @apply fixed left-0 top-0 z-50 h-0.5 bg-brand; animation: progress 10s cubic-bezier(0.1, 0.7, 0.1, 1) 100ms both; }
+
   /* Links */
   .link-brand  { @apply font-semibold italic text-brand; }
   .link-muted  { @apply text-sm text-muted-foreground transition-colors hover:text-foreground; }
   .link-back   { @apply inline-flex items-center gap-x-1 text-xs font-medium text-subtle hover:text-brand; }
   .link-row    { @apply flex items-center gap-x-8 rounded-xl py-4 ps-4 transition-colors duration-300 hover:bg-brand-soft hover:text-brand; }
+}
+
+/* Starts hidden (quick page changes show nothing), then slows down as it nears the end. */
+@keyframes progress {
+  from { width: 0; }
+  to   { width: 95%; }
 }
