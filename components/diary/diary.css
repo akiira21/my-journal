@@ -70,3 +70,9 @@
 .diary-stage::before { display: none; }
 .diary-board { box-shadow: inset 0 1px 1px #ffd9a855, inset 0 -3px 6px #000a; }
 .diary-stage::after { box-shadow: 0 2px 3px #0004; }
+
+@media (max-width: 639px) {
+  .paper figure { width: calc(var(--u) * 50); }
+  .right.count-2 figure { width: calc(var(--u) * 70); }
+  .right.count-3 figure { width: calc(var(--u) * 52); }
+}

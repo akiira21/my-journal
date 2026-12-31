@@ -10,28 +10,28 @@ export function unlockSound() {
 export function playPageTurn() {
   if (context?.state !== "running") return;
   const rate = context.sampleRate;
-  const seconds = 0.75;
-  const buffer = context.createBuffer(1, rate * seconds, rate);
+  const seconds = 0.6;
+  const buffer = context.createBuffer(1, Math.ceil(rate * seconds), rate);
   const data = buffer.getChannelData(0);
-  let grain = 1;
   for (let i = 0; i < data.length; i++) {
-    const t = i / data.length;
-    if (i % 220 === 0) grain = 0.25 + Math.random() ** 3; // crinkle
-    const sweep = Math.sin(Math.PI * Math.min(t / 0.82, 1)) ** 2 * grain;
-    const slap = t > 0.8 ? Math.exp(-(t - 0.8) * 30) * 1.4 : 0; // page landing
-    data[i] = (Math.random() * 2 - 1) * (sweep * 0.6 + slap);
+    const t = i / (data.length - 1);
+    const envelope = Math.sin(Math.PI * t) ** 1.8;
+    const flutter = 0.85 + 0.15 * Math.sin(2 * Math.PI * 7 * t);
+    data[i] = (Math.random() * 2 - 1) * envelope * flutter;
   }
   const source = context.createBufferSource();
   const filter = context.createBiquadFilter();
   const volume = context.createGain();
   const now = context.currentTime;
   source.buffer = buffer;
-  filter.type = "bandpass";
-  filter.Q.value = 0.6;
-  filter.frequency.setValueAtTime(1200, now);
-  filter.frequency.linearRampToValueAtTime(3800, now + seconds * 0.45);
-  filter.frequency.linearRampToValueAtTime(1100, now + seconds);
-  volume.gain.value = 0.35;
+  filter.type = "lowpass";
+  filter.Q.value = 0.4;
+  filter.frequency.setValueAtTime(700, now);
+  filter.frequency.linearRampToValueAtTime(1700, now + seconds * 0.4);
+  filter.frequency.exponentialRampToValueAtTime(900, now + seconds);
+  volume.gain.setValueAtTime(0.14, now);
+  volume.gain.exponentialRampToValueAtTime(0.0001, now + seconds);
   source.connect(filter).connect(volume).connect(context.destination);
-  source.start();
+  source.start(now);
+  source.stop(now + seconds);
 }
