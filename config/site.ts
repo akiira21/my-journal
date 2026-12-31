@@ -29,7 +29,9 @@ export const siteConfig = {
   },
 
   /** A collection groups posts by their `tag` and gets its own page at /posts/<slug>. */
-  collections: [{ slug: "euler-problems", title: "Euler Problems", tag: "Euler" }],
+  collections: [
+    { slug: "personal", title: "Personal", tag: "Personal" },
+  ],
 
   about: { showSketch: true },
 
