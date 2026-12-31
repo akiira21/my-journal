@@ -2,6 +2,7 @@ import type { ComponentProps, ReactElement, ReactNode } from "react";
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 import { slugify } from "@/lib/utils";
+import DiaryPage from "@/components/diary/diary-page";
 import { Callout } from "./callout";
 import CodeBlock from "./code-block";
 import InlineCode from "./inline-code";
@@ -57,6 +58,7 @@ export const mdxComponents: MDXComponents = {
     </div>
   ),
   Callout,
+  DiaryPage,
   Link,
   NumericalTable,
   OrderedList,

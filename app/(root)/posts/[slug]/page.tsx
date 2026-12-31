@@ -3,6 +3,7 @@ import "katex/dist/katex.min.css";
 import { compileMDX } from "next-mdx-remote/rsc";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
+import Diary from "@/components/diary/diary";
 import { mdxComponents } from "@/components/mdx";
 import PostListPage from "@/components/posts/post-list-page";
 import PostNav from "@/components/posts/post-nav";
@@ -62,7 +63,8 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
-      <TableOfContents sections={getSections(post.content)} />
+      {/* The diary replaces the floating table of contents, which sits in the same spot. */}
+      {post.content.includes("<DiaryPage") ? <Diary /> : <TableOfContents sections={getSections(post.content)} />}
       <div className="page-article">
         <BackLink />
         <header className="my-4">
@@ -78,7 +80,7 @@ export default async function PostPage({ params }: Props) {
             )}
           </div>
         </header>
-        <article>{content}</article>
+        <article className={post.content.includes("<DiaryPage") ? "diary-article" : undefined}>{content}</article>
         <PostNav slug={post.slug} />
       </div>
     </>
