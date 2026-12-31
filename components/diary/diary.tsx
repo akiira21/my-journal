@@ -263,7 +263,12 @@ export default function Diary() {
   const photo = (image: DiaryEntry["images"][number] | undefined) =>
     image && (
       <figure key={image.src}>
-        <img src={image.src} alt={image.caption} draggable={false} />
+        <img
+          src={image.src}
+          alt={image.caption}
+          draggable={false}
+          style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
+        />
         <figcaption>{image.caption}</figcaption>
       </figure>
     );

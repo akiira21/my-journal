@@ -6,7 +6,7 @@ export interface DiaryEntry {
   title: string;
   note: string;
   say?: string;
-  images: { src: string; caption: string }[];
+  images: { src: string; caption: string; objectPosition?: string }[];
   art: string | null;
   bubble: string | null;
   emoji: string;
