@@ -40,18 +40,11 @@ const scrollToMonth = (index: number) => {
 
 export default function Diary() {
   const [entries, setEntries] = useState<DiaryEntry[]>([]);
-  const [open, setOpen] = useState(true);
-  const [sound, setSound] = useState(true);
-  const soundOn = useRef(true);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const source = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const dock = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    soundOn.current = sound;
-  }, [sound]);
 
   useEffect(() => {
     const events = ["pointerdown", "pointerup", "touchend", "keydown"];
@@ -68,8 +61,9 @@ export default function Diary() {
       if (window.innerWidth === width && Math.abs(window.innerHeight - height) < 150) return;
       width = window.innerWidth;
       height = window.innerHeight;
-      const w = Math.floor(Math.min((width - 28) / 2, height * 0.43 * 0.68, 300));
-      setSize({ w, h: Math.round(w / 0.68) });
+      const aspect = width < 640 ? 0.56 : 0.68;
+      const w = Math.floor(Math.min((width - 28) / 2, height * 0.43 * aspect, 300));
+      setSize({ w, h: Math.round(w / aspect) });
     };
     const frame = requestAnimationFrame(() => {
       setEntries(Array.from(document.querySelectorAll<HTMLElement>("[data-diary]"), (el) => JSON.parse(el.dataset.diary!)));
@@ -87,7 +81,7 @@ export default function Diary() {
     const holder = host.current;
     const book = stage.current;
     const wrap = dock.current;
-    if (!entries.length || !open || !size.w || !holder || !book || !wrap) return;
+    if (!entries.length || !size.w || !holder || !book || !wrap) return;
     const { w, h } = size;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let cancelled = false;
@@ -156,7 +150,7 @@ export default function Diary() {
           const controller = flip.getFlipController();
           if (!folding) {
             folding = controller.start({ x: w * 2 - 2, y: 2 });
-            if (folding && soundOn.current) playPageTurn();
+            if (folding) playPageTurn();
           }
           const y = fingerY ?? 2 + Math.sin(Math.PI * p) * h * 0.3;
           controller.fold({ x: w * 2 - 2 - p * (w * 2 - 4), y });
@@ -179,12 +173,22 @@ export default function Diary() {
       };
 
       const follow = () => {
-        wrap.classList.toggle("is-away", headings()[0].getBoundingClientRect().top > window.innerHeight * 0.92);
+        const isBeforeStart = () => {
+          const revealLine = window.innerWidth < 640 ? 1.15 : 0.92;
+          return headings()[0].getBoundingClientRect().top > window.innerHeight * revealLine;
+        };
         const next = scrollPosition();
+        if (drag || busy) return;
+        if (next === goal) {
+          wrap.classList.toggle("is-away", isBeforeStart() || (next >= last && now.t >= last));
+          return;
+        }
+        wrap.classList.toggle("is-away", isBeforeStart());
         // Only a new month starts a turn, so further scrolling never restarts or stalls it.
-        if (drag || busy || next === goal) return;
         goal = next;
-        turnTo(next);
+        turnTo(next, () => {
+          if (goal === next) wrap.classList.toggle("is-away", isBeforeStart() || next >= last);
+        });
       };
 
       const down = (e: PointerEvent) => {
@@ -251,7 +255,7 @@ export default function Diary() {
       cancelled = true;
       cleanup();
     };
-  }, [entries, open, size]);
+  }, [entries, size]);
 
   if (!entries.length) return null;
 
@@ -270,13 +274,8 @@ export default function Diary() {
   );
 
   return (
-    <aside ref={dock} aria-label="Photo diary" className="diary-dock is-away" data-open={open}>
-      <div className="diary-controls">
-        <button onClick={() => setSound(!sound)} aria-pressed={sound}>{sound ? "sound on" : "sound off"}</button>
-        <button onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "close diary ×" : "open diary"}</button>
-      </div>
-
-      {open && size.w > 0 && (
+    <aside ref={dock} aria-label="Photo diary" className="diary-dock is-away">
+      {size.w > 0 && (
         <div ref={stage} className="diary-stage" style={{ ["--u" as string]: `${size.w / 100}px`, width: size.w * 2, height: size.h }}>
           <span className="diary-board" />
           <div ref={host} className="diary-book" />
@@ -284,7 +283,7 @@ export default function Diary() {
       )}
 
       <div ref={source} hidden>
-        {leaf("front", "cover", <><b>2026</b><span>in no particular order</span><small>scroll, or lift the corner</small></>)}
+        {leaf("front", "cover", <><b>2026</b><span>A year of This &amp; That</span><small>scroll, or lift the corner</small></>)}
         {entries.flatMap((e) => [
           leaf(`${e.month}-a`, "paper left", <>
             <span className="diary-tape">{e.month} 2026</span>
